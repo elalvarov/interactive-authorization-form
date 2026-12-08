@@ -1,16 +1,17 @@
-import js from "@eslint/js";
-import tseslint from "typescript-eslint";
-import { defineConfig, globalIgnores } from "eslint/config";
+import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import eslintConfigPrettier from "eslint-config-prettier/flat";
 
 export default defineConfig([
-  globalIgnores(["dist/"]),
+  globalIgnores(['dist/']),
 
   js.configs.recommended,
 
   ...tseslint.configs.recommendedTypeChecked,
 
   {
-    files: ["**/*.ts"],
+    files: ['**/*.ts'],
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -19,7 +20,8 @@ export default defineConfig([
     },
   },
   {
-    files: ["**/*.js"],
+    files: ['**/*.js'],
     extends: [tseslint.configs.disableTypeChecked],
   },
+  eslintConfigPrettier,
 ]);

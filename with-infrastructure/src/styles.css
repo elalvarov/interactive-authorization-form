@@ -23,7 +23,9 @@
 }
 
 /* базовые стили для всех заголовков и текста */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-weight: 700;
   line-height: 1.2;
   color: inherit;
@@ -62,7 +64,12 @@ body {
   min-height: 100vh;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   color: var(--color-text);
   background: linear-gradient(135deg, var(--color-bg-1), var(--color-bg-2), var(--color-bg-3));
   background-size: 300% 300%;
@@ -73,9 +80,15 @@ body {
 
 /* анимация фона */
 @keyframes gradientShift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 /* шапка */
@@ -113,7 +126,9 @@ body {
   background: var(--color-surface);
   border-radius: var(--radius);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 /* ховер на карточке */
@@ -143,7 +158,10 @@ body {
   font-weight: 600;
   color: #fff;
   border-radius: 8px;
-  transition: transform var(--transition-fast), filter var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    filter var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 /* ховер на кнопках соцсетей */
@@ -158,9 +176,15 @@ body {
   transform: translateY(0);
 }
 
-.social-login__btn--vk     { background: #0077ff; }
-.social-login__btn--google { background: #db4437; }
-.social-login__btn--github { background: #24292e; }
+.social-login__btn--vk {
+  background: #0077ff;
+}
+.social-login__btn--google {
+  background: #db4437;
+}
+.social-login__btn--github {
+  background: #24292e;
+}
 
 /* разделитель */
 
@@ -175,7 +199,7 @@ body {
 
 .auth-card__divider::before,
 .auth-card__divider::after {
-  content: "";
+  content: '';
   flex: 1;
   height: 1px;
   background: var(--color-border);
@@ -209,7 +233,10 @@ body {
   border: 1.5px solid var(--color-border);
   border-radius: 8px;
   outline: none;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
 }
 
 /* фокус на инпуте */
@@ -225,18 +252,29 @@ body {
 }
 
 /* Селектор по атрибуту */
-.auth-form__input[aria-invalid="true"] {
+.auth-form__input[aria-invalid='true'] {
   border-color: var(--color-error);
   background: #fef2f2;
   animation: shake 0.4s ease;
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%      { transform: translateX(-6px); }
-  40%      { transform: translateX(6px); }
-  60%      { transform: translateX(-4px); }
-  80%      { transform: translateX(4px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
 }
 
 .auth-form__error {
@@ -253,7 +291,7 @@ body {
 }
 
 /* Селектор по атрибуту */
-.auth-form__checkbox[type="checkbox"] {
+.auth-form__checkbox[type='checkbox'] {
   width: 1.1rem;
   height: 1.1rem;
   accent-color: var(--color-primary);
@@ -274,7 +312,10 @@ body {
   color: #fff;
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
   border-radius: 8px;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    opacity var(--transition-fast);
 }
 
 #submit-btn:hover {
@@ -290,14 +331,23 @@ body {
 #submit-btn.is-loading {
   pointer-events: none;
   opacity: 0.8;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover), var(--color-primary));
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-primary-hover),
+    var(--color-primary)
+  );
   background-size: 200% 100%;
   animation: buttonLoading 1.2s linear infinite;
 }
 
 @keyframes buttonLoading {
-  0%   { background-position: 0% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 /* подвал страницы */
@@ -335,8 +385,14 @@ body {
 }
 
 @keyframes snowFall {
-  0%   { transform: translateY(-10px) rotate(0deg); opacity: 0.9; }
-  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 
 /* для телефонов уменьшаем паддинги, соцкнопки в столбик */
