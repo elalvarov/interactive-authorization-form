@@ -2,8 +2,20 @@
 
 /* константы */
 
+// Тип для результата валидации
+interface ValidationResult {
+  valid: boolean;
+  message: string;
+}
+
+// Тип для учётных данных
+interface Credentials {
+  login: string;
+  password: string;
+}
+
 // верная пара логин-пароль
-const VALID_CREDENTIALS = {
+const VALID_CREDENTIALS: Credentials = {
   login: "bOtan",
   password: "123456789brains",
 };
@@ -12,15 +24,15 @@ const VALID_CREDENTIALS = {
 const STORAGE_KEYS = {
   lastLogin: "auth:lastLogin",
   rememberSession: "auth:rememberSession",
-};
+} as const;
 
-const form = document.getElementById("auth-form");
-const loginInput = document.getElementById("login");
-const passwordInput = document.getElementById("password");
-const rememberCheckbox = document.getElementById("remember-session");
-const submitBtn = document.getElementById("submit-btn");
-const loginError = document.getElementById("login-error");
-const passwordError = document.getElementById("password-error");
+const form = document.getElementById("auth-form") as HTMLFormElement;
+const loginInput = document.getElementById("login") as HTMLInputElement;
+const passwordInput = document.getElementById("password") as HTMLInputElement;
+const rememberCheckbox = document.getElementById("remember-session") as HTMLInputElement;
+const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
+const loginError = document.getElementById("login-error") as HTMLSpanElement;
+const passwordError = document.getElementById("password-error") as HTMLSpanElement;
 
 /* функции */
 
@@ -28,7 +40,7 @@ const passwordError = document.getElementById("password-error");
  * Валидация логина
  * Требования: непустой, минимум 3 символа, только латиница/цифры/_
  */
-function validateLogin(value) {
+function validateLogin(value: string) {
   if (!value.trim()) {
     return { valid: false, message: "Введите логин" };
   }
@@ -45,7 +57,7 @@ function validateLogin(value) {
  * Валидация пароля
  * Требования: минимум 8 символов, хотя бы одна буква и одна цифра
  */
-function validatePassword(value) {
+function validatePassword(value: string) {
   if (!value) {
     return { valid: false, message: "Введите пароль" };
   }
@@ -59,7 +71,7 @@ function validatePassword(value) {
 }
 
 /* Показать/скрыть ошибку у поля */
-function setFieldError(input, errorEl, message) {
+function setFieldError(input: HTMLInputElement, errorEl: HTMLElement, message: string) {
   if (message) {
     input.setAttribute("aria-invalid", "true");
     errorEl.textContent = message;
@@ -70,7 +82,7 @@ function setFieldError(input, errorEl, message) {
 }
 
 /* Переключить состояние загрузки кнопки */
-function setLoading(isLoading) {
+function setLoading(isLoading: boolean) {
   if (isLoading) {
     submitBtn.classList.add("is-loading");
     submitBtn.disabled = true;
@@ -83,7 +95,7 @@ function setLoading(isLoading) {
 }
 
 /* Сохранить логин в локальном хранилище */
-function saveLogin(login, remember) {
+function saveLogin(login: string, remember: boolean) {
   try {
     localStorage.setItem(STORAGE_KEYS.lastLogin, login);
     localStorage.setItem(STORAGE_KEYS.rememberSession, String(remember));
@@ -141,7 +153,7 @@ const handlePasswordInput = () => {
 };
 
 // Обработка отправки формы
-const handleSubmit = (event) => {
+const handleSubmit = (event: SubmitEvent) => {
   event.preventDefault();
 
   const loginResult = validateLogin(loginInput.value);
@@ -181,7 +193,7 @@ const handleSubmit = (event) => {
 };
 
 // Пасхалочка Ctrl+Shift+S — снегопад
-const handleEasterEgg = (event) => {
+const handleEasterEgg = (event: KeyboardEvent) => {
   if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "s") {
     event.preventDefault();
     startSnowfall(6000);
