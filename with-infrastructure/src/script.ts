@@ -1,12 +1,6 @@
-'use strict';
+import { validateLogin, validatePassword } from './validation';
 
 /* константы */
-
-// Тип для результата валидации
-interface ValidationResult {
-  valid: boolean;
-  message: string;
-}
 
 // Тип для учётных данных
 interface Credentials {
@@ -35,40 +29,6 @@ const loginError = document.getElementById('login-error') as HTMLSpanElement;
 const passwordError = document.getElementById('password-error') as HTMLSpanElement;
 
 /* функции */
-
-/*
- * Валидация логина
- * Требования: непустой, минимум 3 символа, только латиница/цифры/_
- */
-function validateLogin(value: string): ValidationResult {
-  if (!value.trim()) {
-    return { valid: false, message: 'Введите логин' };
-  }
-  if (value.length < 3) {
-    return { valid: false, message: 'Логин должен быть не короче 3 символов' };
-  }
-  if (!/^[a-zA-Z0-9_]+$/.test(value)) {
-    return { valid: false, message: 'Только латиница, цифры и _' };
-  }
-  return { valid: true, message: '' };
-}
-
-/*
- * Валидация пароля
- * Требования: минимум 8 символов, хотя бы одна буква и одна цифра
- */
-function validatePassword(value: string): ValidationResult {
-  if (!value) {
-    return { valid: false, message: 'Введите пароль' };
-  }
-  if (value.length < 8) {
-    return { valid: false, message: 'Пароль должен быть не короче 8 символов' };
-  }
-  if (!/[a-zA-Z]/.test(value) || !/\d/.test(value)) {
-    return { valid: false, message: 'Пароль должен содержать буквы и цифры' };
-  }
-  return { valid: true, message: '' };
-}
 
 /* Показать/скрыть ошибку у поля */
 function setFieldError(input: HTMLInputElement, errorEl: HTMLElement, message: string) {
