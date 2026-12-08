@@ -40,7 +40,7 @@ const passwordError = document.getElementById("password-error") as HTMLSpanEleme
  * Валидация логина
  * Требования: непустой, минимум 3 символа, только латиница/цифры/_
  */
-function validateLogin(value: string) {
+function validateLogin(value: string): ValidationResult {
   if (!value.trim()) {
     return { valid: false, message: "Введите логин" };
   }
@@ -57,7 +57,7 @@ function validateLogin(value: string) {
  * Валидация пароля
  * Требования: минимум 8 символов, хотя бы одна буква и одна цифра
  */
-function validatePassword(value: string) {
+function validatePassword(value: string): ValidationResult {
   if (!value) {
     return { valid: false, message: "Введите пароль" };
   }
