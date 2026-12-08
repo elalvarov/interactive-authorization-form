@@ -1,0 +1,18 @@
+{
+  "name": "auth-form-with-infrastructure",
+  "version": "1.0.0",
+  "description": "Auth form with full infrastructure: TypeScript, Vite, ESLint, Prettier, Vitest",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

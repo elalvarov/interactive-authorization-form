@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Авторизация — Нативная версия</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Шапка страницы -->
+  <header class="page-header">
+    <h1 class="page-header__title">Сквозной проект</h1>
+    <p class="page-header__subtitle">Форма авторизации</p>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="page-main">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <h2 id="auth-title" class="auth-card__title">Вход в аккаунт</h2>
+
+      <!-- Кнопки входа через соцсети -->
+      <section class="social-login" aria-label="Вход через социальные сети">
+        <button type="button" class="social-login__btn social-login__btn--vk" aria-label="Войти через ВКонтакте">
+          ВКонтакте
+        </button>
+        <button type="button" class="social-login__btn social-login__btn--google" aria-label="Войти через Google">
+          Google
+        </button>
+        <button type="button" class="social-login__btn social-login__btn--github" aria-label="Войти через GitHub">
+          GitHub
+        </button>
+      </section>
+
+      <div class="auth-card__divider" role="separator" aria-hidden="true">или</div>
+
+      <!-- Форма логина -->
+      <form class="auth-form" id="auth-form" novalidate>
+        <div class="auth-form__group">
+          <label for="login" class="auth-form__label">Логин</label>
+          <input
+            type="text"
+            id="login"
+            name="login"
+            class="auth-form__input"
+            placeholder="Введите логин"
+            autocomplete="username"
+            required
+            aria-required="true"
+            aria-describedby="login-error"
+          />
+          <span id="login-error" class="auth-form__error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="auth-form__group">
+          <label for="password" class="auth-form__label">Пароль</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="auth-form__input"
+            placeholder="Введите пароль"
+            autocomplete="current-password"
+            required
+            aria-required="true"
+            aria-describedby="password-error"
+          />
+          <span id="password-error" class="auth-form__error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- Галочка сохранять сессию -->
+        <div class="auth-form__group auth-form__group--checkbox">
+          <input
+            type="checkbox"
+            id="remember-session"
+            name="remember-session"
+            class="auth-form__checkbox"
+          />
+          <label for="remember-session" class="auth-form__checkbox-label">Сохранять сессию</label>
+        </div>
+
+        <!-- Кнопка входа -->
+        <button type="submit" class="auth-form__submit" id="submit-btn">
+          Войти
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Подвал страницы -->
+  <footer class="page-footer">
+    <p class="page-footer__text"> Нужна помощь? <a href="mailto:support@skvoznoyproekt.com" class="page-footer__link">support@skvoznoyproekt.com</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
