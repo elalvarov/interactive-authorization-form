@@ -1,14 +1,23 @@
-import { useAuthStore } from './store/authStore';
+import { AuthForm } from './components/AuthForm';
 
 function App() {
-  const { login, isSuccess } = useAuthStore();
-
   return (
-    <div style={{ padding: '2rem' }}>
-      <h1>Тест Zustand</h1>
-      <p>Логин из стора: {login || 'пусто'}</p>
-      <p>Статус: {isSuccess ? 'Успешно' : 'Не авторизован'}</p>
-    </div>
+    <>
+      <header className="page-header">
+        <h1 className="page-header__title">Сквозной проект</h1>
+        <p className="page-header__subtitle">Форма авторизации (React)</p>
+      </header>
+
+      <main className="page-main">
+        <AuthForm />
+      </main>
+
+      <footer className="page-footer">
+        <p className="page-footer__text">
+          Нужна помощь? <a href="mailto:support@skvoznoyproekt.com" className="page-footer__link">support@skvoznoyproekt.com</a>
+        </p>
+      </footer>
+    </>
   );
 }
 

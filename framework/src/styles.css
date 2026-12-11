@@ -1,0 +1,422 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg-1: #1e1b4b;
+  --color-bg-2: #312e81;
+  --color-bg-3: #4c1d95;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+  --color-border: #d1d5db;
+  --radius: 12px;
+  --transition-fast: 0.2s ease;
+}
+
+/* базовые стили для всех заголовков и текста */
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: inherit;
+}
+
+p {
+  line-height: 1.5;
+  color: inherit;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+/* ховер на ссылках */
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+/* Кнопки */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font: inherit;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: var(--color-text);
+  background: linear-gradient(135deg, var(--color-bg-1), var(--color-bg-2), var(--color-bg-3));
+  background-size: 300% 300%;
+  animation: gradientShift 15s ease infinite;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* анимация фона */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* шапка */
+
+.page-header {
+  padding: 2rem 1.5rem 1rem;
+  text-align: center;
+  color: #fff;
+}
+
+.page-header__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+.page-header__subtitle {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* основной контент + карточка */
+
+.page-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* ховер на карточке */
+.auth-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+.auth-card__title {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* вход по соцсетям */
+
+.social-login {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.social-login__btn {
+  flex: 1;
+  padding: 0.75rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 8px;
+  transition:
+    transform var(--transition-fast),
+    filter var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* ховер на кнопках соцсетей */
+.social-login__btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* актив на кнопках */
+.social-login__btn:active {
+  transform: translateY(0);
+}
+
+.social-login__btn--vk {
+  background: #0077ff;
+}
+.social-login__btn--google {
+  background: #db4437;
+}
+.social-login__btn--github {
+  background: #24292e;
+}
+
+/* разделитель */
+
+.auth-card__divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.auth-card__divider::before,
+.auth-card__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* форма */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.auth-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.auth-form__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.auth-form__input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  background: #f9fafb;
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+}
+
+/* фокус на инпуте */
+.auth-form__input:focus {
+  background: #fff;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+/* невалид на инпуте */
+.auth-form__input:invalid:not(:placeholder-shown) {
+  border-color: var(--color-error);
+}
+
+/* Селектор по атрибуту */
+.auth-form__input[aria-invalid='true'] {
+  border-color: var(--color-error);
+  background: #fef2f2;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.auth-form__error {
+  min-height: 1rem;
+  font-size: 0.8rem;
+  color: var(--color-error);
+}
+
+/* чекбокс */
+.auth-form__group--checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Селектор по атрибуту */
+.auth-form__checkbox[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.auth-form__checkbox-label {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+/* кнопка входа */
+#submit-btn {
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  border-radius: 8px;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+#submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+#submit-btn:active {
+  transform: translateY(0);
+}
+
+/* анимация загрузки кнопки */
+#submit-btn.is-loading {
+  pointer-events: none;
+  opacity: 0.8;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-primary-hover),
+    var(--color-primary)
+  );
+  background-size: 200% 100%;
+  animation: buttonLoading 1.2s linear infinite;
+}
+
+@keyframes buttonLoading {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* подвал страницы */
+
+.page-footer {
+  padding: 1.5rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.page-footer__text {
+  font-size: 0.875rem;
+}
+
+.page-footer__link {
+  color: #c7d2fe;
+  text-decoration: underline;
+}
+
+.page-footer__link:hover {
+  color: #fff;
+}
+
+/* так называемая пасхалка снежинки падают новый год ура */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: #fff;
+  font-size: 1rem;
+  pointer-events: none;
+  user-select: none;
+  z-index: 999;
+  opacity: 0.8;
+  animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* для телефонов уменьшаем паддинги, соцкнопки в столбик */
+@media (max-width: 480px) {
+  .page-header {
+    padding: 1.5rem 1rem 0.5rem;
+  }
+
+  .auth-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .social-login {
+    flex-direction: column;
+  }
+
+  .auth-card__title {
+    font-size: 1.25rem;
+  }
+}
+
+/* для планшетов чуть больше воздуха, карточка по центру */
+@media (min-width: 481px) and (max-width: 768px) {
+  .auth-card {
+    max-width: 480px;
+  }
+}
